@@ -1,0 +1,153 @@
+/* Экран «Когда начинать подбор». Общие классы берутся из hiring.css, свои — с префиксом st-. */
+.st-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 20px; }
+.st-date { white-space: nowrap; }
+.st-safe { color: var(--vp-c-warning-1); }
+.st-muted { color: var(--vp-c-text-3); }
+
+.st-inp {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+  color: inherit;
+  font: inherit;
+}
+.st-inp:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 1px; }
+.st-w-date { width: 162px; }
+.st-w-n { width: 104px; }
+.st-w-btn { width: auto; justify-content: flex-end; }
+
+/* Мелкий серый текст. hp-note в теме — это жёлтая плашка, для подписей не годится. */
+.st-sub { color: var(--vp-c-text-2); font-size: 13px; line-height: 17px; }
+
+.st-row { display: flex; flex-wrap: wrap; gap: 18px; }
+.st-col { flex: 1 1 360px; padding: 16px; }
+
+.st-steps { list-style: none; margin: 10px 0 0; padding: 0; }
+.st-step {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+.st-step:last-child { border-bottom: 0; }
+.st-n { width: 58px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.st-t { flex: 1; }
+.st-c { color: var(--vp-c-text-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.st-src { width: 100%; margin-top: 10px; border-collapse: collapse; }
+.st-src td { padding: 9px 0; border-bottom: 1px solid var(--vp-c-divider); vertical-align: top; }
+.st-src tr:last-child td { border-bottom: 0; }
+.st-src td + td { text-align: right; }
+.st-src-title { font-weight: 500; }
+.st-src-foot { margin: 14px 0 0; }
+
+.st-tag { display: inline-block; padding: 1px 8px; border-radius: 3px; font-size: 12px; line-height: 17px; }
+.st-tag-src { background: var(--vp-c-default-soft); color: var(--vp-c-text-1); }
+.st-tag-warn { background: var(--vp-c-warning-soft); color: var(--vp-c-warning-1); }
+
+@media (max-width: 860px) {
+  .st-kpis { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .st-w-date, .st-w-n, .st-w-btn { width: 100%; }
+  .st-src td + td { text-align: left; }
+}
+
+/* 21.11: два независимых блока — обзор и калькулятор вакансии. */
+.st-section-title { margin: 0 0 8px; font-size: 18px; line-height: 26px; font-weight: 650; }
+.st-overview { padding: 18px 18px 14px; margin: 0 0 18px; }
+.st-ov-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 12px; }
+.st-ov-head .hp-h2 { margin-bottom: 7px; }
+.st-ov-controls { display: flex; align-items: end; gap: 12px; flex-shrink: 0; }
+.st-year-field { width: 104px; }
+.st-ov-spec-field { width: 225px; }
+.st-ov-topline { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 12px 0 8px; font-size: 13px; }
+.st-chart-scroll { overflow-x: auto; padding-top: 8px; }
+.st-chart-scroll:focus-visible { outline: 2px solid var(--vp-c-brand-1); }
+.st-bar-chart { display: grid; grid-template-columns: repeat(12, minmax(59px, 1fr)); gap: 4px; min-width: 750px; }
+.st-chart-month { position: relative; min-width: 0; padding: 0 3px; border-radius: 5px; }
+.st-chart-month:hover, .st-chart-month:focus-visible { background: var(--vp-c-bg-soft); outline: none; }
+.st-chart-month:focus-visible { box-shadow: inset 0 0 0 2px var(--vp-c-brand-1); }
+.st-chart-values { display: flex; align-items: end; justify-content: space-around; height: 20px; color: var(--vp-c-text-2); font-size: 12px; }
+.st-chart-values > span { width: 50%; text-align: center; }
+.st-chart-bars { display: flex; align-items: end; justify-content: space-around; height: 162px; gap: 4px; border-bottom: 1px solid var(--vp-c-divider); }
+.st-chart-bar { display: flex; flex-direction: column; justify-content: flex-end; width: 20px; max-width: 40%; }
+.st-stack { display: block; width: 100%; flex: none; }
+.st-stack-need-bud { background: #a9bfd8; }
+.st-stack-need-dis { background: #2f5d8c; }
+.st-stack-open-bud { background: #dfc98a; }
+.st-stack-open-dis { background: #a87824; }
+.st-chart-month-label { text-align: center; color: var(--vp-c-text-2); font-size: 13px; padding: 8px 0 4px; }
+.st-chart-tip {
+  display: none; position: absolute; z-index: 20; top: 0; left: 50%; transform: translateX(-50%);
+  min-width: 195px; padding: 9px 11px; background: var(--hp-tip-bg); color: var(--hp-tip-text);
+  border-radius: 6px; box-shadow: 0 6px 20px rgba(0,0,0,.2); font-size: 13px;
+  line-height: 19px; pointer-events: none;
+}
+.st-chart-tip > * { display: block; }
+.st-chart-tip small { opacity: .8; padding-left: 8px; }
+.st-chart-month:hover .st-chart-tip, .st-chart-month:focus-visible .st-chart-tip { display: block; }
+.st-chart-month:first-child .st-chart-tip { left: 0; transform: none; }
+.st-chart-month:last-child .st-chart-tip { left: auto; right: 0; transform: none; }
+.st-chart-legend { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 15px 0 7px; color: var(--vp-c-text-2); font-size: 13px; }
+.st-chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.st-leg { display: inline-block; width: 11px; height: 11px; border-radius: 2px; }
+.st-ov-foot { margin: 9px 0 0; line-height: 19px; font-size: 13px; }
+.st-ov-warning { color: var(--vp-c-warning-1); }
+.st-overview-kpis { margin-bottom: 24px; }
+.st-indicators-head { align-items: baseline; margin-bottom: 12px; }
+.st-ind-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.st-ind-card { padding: 15px; min-width: 0; }
+.st-ind-label { min-height: 34px; font-size: 13px; line-height: 17px; }
+.st-ind-value { margin: 10px 0 5px; font-size: 24px; font-weight: 700; line-height: 30px; }
+.st-ind-value small { font-size: 14px; font-weight: 400; }
+.st-ind-card p { margin: 0; color: var(--vp-c-text-2); font-size: 13px; line-height: 17px; }
+.st-calculator { margin-top: 22px; }
+.st-calculator-head { margin-bottom: 12px; }
+.st-calculator .hp-filters { margin-bottom: 16px; }
+.st-card-warning { color: var(--vp-c-warning-1); font-size: 13px; margin: 7px 0 0; }
+.st-card-subnote { color: var(--vp-c-text-3); font-size: 12px; margin: 8px 0 0; }
+.st-disclaimer { margin: 13px 0 0; }
+.st-error { border-color: var(--vp-c-warning-1); }
+.st-kpis .hp-kpi-label { min-height: auto; font-weight: 600; }
+.st-kpis .hp-kpi { min-height: 162px; }
+@media (max-width: 960px) {
+  .st-ov-head { flex-wrap: wrap; }
+  .st-ind-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+  .st-ov-controls { width: 100%; flex-wrap: wrap; }
+  .st-year-field { width: 105px; }
+  .st-ov-spec-field { flex: 1 1 190px; width: auto; }
+  .st-ind-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  .st-chart-scroll { overflow: visible; }
+  .st-bar-chart { min-width: 0; }
+  .st-chart-tip { display: none !important; }
+}
+
+/* Дополнения к странице «Когда начинать подбор», редакция 21.11. */
+.st-ov-controls { flex-wrap: wrap; justify-content: flex-end; }
+.st-export-btn { white-space: nowrap; height: 34px; }
+.st-export-btn:disabled { opacity: .5; cursor: not-allowed; }
+.st-chart-bars { height: 186px; align-items: flex-end; gap: 4px; }
+.st-chart-slot { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; min-width: 0; width: 50%; }
+.st-bar-value { display: block; width: 100%; text-align: center; font-size: 12px; line-height: 17px; font-weight: 600; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.st-chart-slot .st-chart-bar { width: 20px; max-width: 80%; }
+.st-chart-values { display: none; }
+/* Тот же значок и расположение, что в KPI страницы «План найма»:
+   используются общие .hp-kpi-top, .hp-info-wrap, .hp-info и .hp-tip. */
+.st-ind-card { position: relative; cursor: default; padding: 14px 14px 16px; }
+.st-ind-top { align-items: flex-start; }
+.st-ind-top .st-ind-label { flex: 1; min-width: 0; }
+.st-ind-value { margin-bottom: 0; }
+.st-w-title { min-width: 190px; max-width: 320px; flex: 1 1 190px; }
+.st-w-btn { flex-direction: row; align-items: flex-end; gap: 7px; }
+.st-reset-btn { white-space: nowrap; background: var(--vp-c-default-soft); color: var(--vp-c-text-1); }
+@media (max-width: 860px) { .st-w-title { max-width: none; } }
+@media print { .st-ind-card .hp-tip { display: none !important; } }

@@ -1,0 +1,18 @@
+/* Пятый раздел: общие шрифты >=12px */
+.fd-filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:18px}
+.fd-filters .hp-field{flex:1 1 145px;min-width:125px}
+.fd-filters button{white-space:nowrap}
+.fd-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.fd-summary article{padding:18px;min-height:95px;display:flex;flex-direction:column;gap:6px}
+.fd-summary span{font-size:13px;color:var(--vp-c-text-2)}
+.fd-summary strong{font-size:27px;line-height:1.25;font-variant-numeric:tabular-nums}
+.fd-card{padding:18px;margin-bottom:18px}
+.fd-note{font-size:13px;line-height:1.6;color:var(--vp-c-text-2);margin:6px 0 14px}
+.fd-table-wrap{overflow-x:auto}
+.fd-table{width:100%;min-width:640px;border-collapse:collapse;font-size:13px}
+.fd-table th,.fd-table td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--vp-c-divider);vertical-align:middle}
+.fd-table tbody th{font-weight:500;min-width:240px}
+.fd-table td{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fd-table .fd-bar{background:#2f5d8c;height:6px;border-radius:2px;margin:0 0 5px;max-width:220px}
+.fd-message{padding:20px;color:var(--vp-c-text-2)}
+@media(max-width:720px){.fd-summary{grid-template-columns:1fr}}

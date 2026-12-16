@@ -1,0 +1,50 @@
+[
+  {
+    "name": "actual_headcount.csv",
+    "path": "actual_headcount.csv"
+  },
+  {
+    "name": "average_headcount.csv",
+    "path": "average_headcount.csv"
+  },
+  {
+    "name": "calculation_parameters.csv",
+    "path": "calculation_parameters.csv"
+  },
+  {
+    "name": "candidate_status_history.csv",
+    "path": "candidate_status_history.csv"
+  },
+  {
+    "name": "cities.csv",
+    "path": "cities.csv"
+  },
+  {
+    "name": "hiring_plan.csv",
+    "path": "hiring_plan.csv"
+  },
+  {
+    "name": "hr_event_codes.csv",
+    "path": "hr_event_codes.csv"
+  },
+  {
+    "name": "hr_events.csv",
+    "path": "hr_events.csv"
+  },
+  {
+    "name": "planned_headcount.csv",
+    "path": "planned_headcount.csv"
+  },
+  {
+    "name": "position_levels.csv",
+    "path": "position_levels.csv"
+  },
+  {
+    "name": "recruitment_funnel.csv",
+    "path": "recruitment_funnel.csv"
+  },
+  {
+    "name": "specializations.csv",
+    "path": "specializations.csv"
+  }
+]

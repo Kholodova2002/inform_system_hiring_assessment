@@ -1,0 +1,18 @@
+# Зависимости (устанавливаются командой npm install)
+node_modules/
+
+# Результат сборки и кэш VitePress
+site/.vitepress/dist/
+site/.vitepress/cache/
+
+# Временные и системные файлы
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# Настройки редактора
+.vscode/
+.idea/

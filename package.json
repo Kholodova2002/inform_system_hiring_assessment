@@ -1,0 +1,16 @@
+{
+  "name": "inform_sistem",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vitepress dev site",
+    "build": "vitepress build site",
+    "preview": "vitepress preview site"
+  },
+  "author": "Kholodova",
+  "devDependencies": {
+    "vitepress": "^2.0.0-alpha.21"
+  },
+  "type": "module"
+}

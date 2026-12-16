@@ -1,0 +1,206 @@
+/* Единые типографика и ритм пяти рабочих страниц. */
+.hp {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.hp .hp-head {
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.hp .hp-head > div:first-child { min-width: 0; }
+.hp .hp-head .hp-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 34px;
+  letter-spacing: -.01em;
+}
+.hp .hp-head p,
+.hp .hp-head .hp-sub,
+.hp .hp-head .am-intro,
+.hp .hp-head .st-sub {
+  margin: 6px 0 0;
+  max-width: 940px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--hp-muted);
+}
+.hp .hp-head-actions { display: flex; align-items: flex-start; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.hp .report-pdf-button { white-space: nowrap; }
+.hp .hp-filters,
+.hp .fd-filters { gap: 12px; }
+.hp .hp-filters { margin-bottom: 18px; }
+.hp .hp-filter-reset {
+  flex: none;
+  min-height: 38px;
+  height: 38px;
+  align-self: flex-end;
+  margin-left: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--hp-border);
+  background: var(--vp-c-default-soft);
+  color: var(--hp-text);
+  white-space: nowrap;
+}
+.hp .hp-filter-reset:hover { background: var(--vp-c-default-2); }
+.hp .hp-h2,
+.hp .st-section-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  line-height: 25px;
+  font-weight: 650;
+}
+.hp .hp-card.fd-card,
+.hp .hp-card.am-table-card,
+.hp .hp-card.st-overview { padding: 18px; margin-bottom: 20px; }
+.hp .fd-note,
+.hp .st-sub,
+.hp .am-caption { font-size: 13px; line-height: 20px; }
+.hp .fd-summary strong,
+.hp .am-kpi-value,
+.hp .hp-kpi-value { font-size: 24px; line-height: 30px; }
+.hp .fd-summary { margin-bottom: 20px; }
+.hp .hp-kpis { margin: 0 0 20px; }
+.hp .hp-chart-card { padding: 18px; margin-bottom: 20px; }
+.hp .am-kpis { margin-bottom: 20px; }
+.hp .am-kpi-note { font-size: 13px; line-height: 19px; }
+.hp .st-overview-kpis { margin-bottom: 20px; }
+.hp .st-calculator { margin-top: 20px; }
+.hp .st-calculator-head { margin-bottom: 14px; }
+.hp .st-ov-head { margin-bottom: 14px; }
+.hp .st-reset-btn { height: 38px; }
+@media (max-width: 720px) {
+  .hp .hp-head { flex-wrap: wrap; }
+  .hp .hp-head .hp-title { font-size: 23px; line-height: 30px; }
+  .hp .hp-head-actions { width: 100%; justify-content: flex-start; }
+}
+
+/* Экспорт через печать браузера: сохраняем экранные цвета и размеры.
+   A3 landscape оставляет место для полноширинных таблиц и диаграмм.
+   Физическое разбиение на листы зависит от настроек печати браузера. */
+@page { size: A3 landscape; margin: 10mm; }
+@media print {
+  html, body, .hp, .hp-card, .hp * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .VPNav, .VPSidebar, .VPLocalNav, .VPFooter, .VPDocAside, .VPBackToTop,
+  .VPDocFooter, .VPNavScreen, .VPNavBar, .VPFlyout,
+  .hp .report-pdf-button, .hp .hp-head-actions, .hp .hp-exp,
+  .hp .hp-filter-reset, .hp .st-reset-btn, .hp .hp-toast,
+  .hp .hp-tip, .hp .hp-mtip, .hp .st-chart-tip,
+  .hp .st-export-btn, .hp .am-export,
+  .hp .rb-more, .hp .rb-file-label, .hp .rb-import-action,
+  .hp .am-more { display: none !important; }
+  .VPContent, .VPPage, .VPDoc, .VPDoc .container, .VPDoc .content, .VPDoc .content-container {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+  body { background: var(--vp-c-bg) !important; }
+  .hp {
+    width: 1200px !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .hp .hp-head { margin-bottom: 20px !important; }
+  .hp .hp-head .hp-title { font-size: 26px !important; line-height: 34px !important; }
+  .hp .hp-filters, .hp .fd-filters { display: flex !important; }
+  .hp .hp-chart-scroll, .hp .hp-table-scroll, .hp .am-table-scroll,
+  .hp .fd-table-wrap, .hp .st-chart-scroll { overflow: visible !important; }
+  .hp .hp-kpis { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .hp .hp-kpi { padding: 14px 14px 16px !important; min-height: 140px !important; }
+  .hp .hp-kpi-label { font-size: 13px !important; line-height: 16px !important; }
+  .hp .hp-kpi-value { font-size: 24px !important; margin-top: 14px !important; }
+  .hp .hp-table { min-width: 860px !important; font-size: 13px !important; }
+  .hp .hp-table th, .hp .hp-table td { padding: 11px 12px !important; }
+  .hp .am-table { min-width: 860px !important; font-size: 13px !important; }
+  .hp .am-table th, .hp .am-table td { padding: 11px 12px !important; }
+  .hp .st-bar-chart { min-width: 750px !important; }
+  .hp .hp-head, .hp .hp-kpis, .hp .fd-summary, .hp .st-ind-grid,
+  .hp .st-overview, .hp .st-calculator-head, .hp .hp-chart-card {
+    break-inside: avoid-page !important;
+    page-break-inside: avoid !important;
+  }
+  .hp .hp-table-card, .hp .am-table-card, .hp .fd-card { break-inside: auto !important; }
+  .hp table { break-inside: auto; }
+  .hp thead { display: table-header-group; }
+  .hp tr { break-inside: avoid-page; page-break-inside: avoid; }
+  .hp .hp-kpi, .hp .am-kpi, .hp .st-ind-card { break-inside: avoid-page; }
+}
+
+
+/* 24.11: единая позиция выгрузки, компактный график, адаптивное расположение. */
+.hp .hp-head { display: flex; align-items: flex-start; justify-content: space-between; }
+.hp .hp-head > div:first-child { flex: 1 1 auto; min-width: 0; }
+.hp .hp-head-actions { flex: none; margin-left: auto; align-items: flex-start; }
+.hp .hp-chart { width: min(100%, 1040px); min-width: 740px; margin-inline: auto; grid-template-columns: repeat(12, minmax(0,1fr)); }
+.hp .hp-chart-scroll { overflow-y: hidden; }
+.hp .hp-table thead th { vertical-align: top; }
+
+/* Обзор всегда располагается СТРОГО по строкам: текст, фильтры, диаграмма. */
+.hp .st-ov-head { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+.hp .st-ov-intro { display: block; width: 100%; min-width: 0; max-width: 100%; }
+.hp .st-ov-intro .hp-h2 { margin-bottom: 8px; white-space: normal; word-break: normal; overflow-wrap: normal; hyphens: none; }
+.hp .st-ov-intro .st-sub { margin: 0; max-width: 100%; word-break: normal; overflow-wrap: break-word; hyphens: none; }
+.hp .st-ov-controls {
+  display: flex; align-items: flex-end; justify-content: flex-start;
+  width: 100%; min-width: 0; flex: none; flex-wrap: wrap;
+  gap: 12px; margin: 16px 0 0;
+}
+.hp .st-ov-controls .st-year-field { width: 125px; flex: 0 0 125px; }
+.hp .st-ov-controls .st-ov-spec-field { width: 260px; flex: 0 1 260px; min-width: 195px; }
+.hp .st-ov-controls .hp-filter-reset { align-self: flex-end; margin: 0; }
+.hp .st-chart-slot .st-chart-bar { border-radius: 5px 5px 0 0; overflow: hidden; }
+.hp .st-chart-slot .st-stack { border-radius: 0; }
+
+/* На широком экране шесть полей в одной строке; действия — ниже. */
+.hp .st-calculator .hp-filters {
+  display: grid; grid-template-columns: 1.15fr 1.15fr .85fr 1.15fr 1.1fr .9fr;
+  align-items: end; gap: 14px 12px;
+}
+.hp .st-calculator .hp-filters > .hp-field:not(.st-w-btn) {
+  width: auto; min-width: 0; max-width: none; align-self: end;
+}
+.hp .st-calculator .hp-filters .hp-field .hp-flabel {
+  min-height: 36px; height: 36px; display: flex; align-items: flex-end;
+}
+.hp .st-calculator .hp-filters .st-inp { height: 38px; }
+.hp .st-calculator .hp-filters .st-w-btn {
+  display: flex; flex-direction: row; align-items: center;
+  justify-content: flex-end; flex-wrap: wrap; grid-column: 1/-1;
+  gap: 10px; width: 100%;
+}
+.hp .st-calculator .hp-filters .st-w-btn > .hp-flabel { display: none; }
+.hp .st-calculator .hp-filters .st-w-n .hp-flabel { white-space: nowrap; }
+/* Навигация VitePress: не обрезать название ИС многоточием. */
+.VPNavBarTitle .title, .VPNavBarTitle .title .text,
+.VPNavBarTitle .title span, .VPNavBarTitle .title .title-text {
+  overflow: visible !important; text-overflow: clip !important;
+  white-space: normal !important; overflow-wrap: break-word !important;
+  line-height: 1.35 !important;
+}
+.VPNavBarTitle .title { min-height: var(--vp-nav-height,64px); height: auto; }
+@media (max-width: 1100px) {
+  .hp .st-calculator .hp-filters { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 720px) {
+  .hp .st-calculator .hp-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .hp .st-ov-controls .st-ov-spec-field { flex: 1 1 230px; }
+  .hp .hp-head-actions { width: auto; margin-left: auto; justify-content: flex-end; }
+}
+@media (max-width: 440px) {
+  .hp .st-calculator .hp-filters { grid-template-columns: minmax(0,1fr); }
+  .hp .st-ov-controls .st-year-field, .hp .st-ov-controls .st-ov-spec-field { flex: 1 1 100%; width: 100%; }
+  .hp .st-ov-controls .hp-filter-reset { width: 100%; }
+}
+@media print {
+  .hp .hp-report-export { display: none !important; }
+  .hp .hp-chart { width: min(100%,1040px) !important; min-width: 740px !important; }
+  .hp .st-calculator .hp-filters { grid-template-columns: 1.25fr 1.25fr .9fr 1.25fr 1.1fr .7fr !important; }
+}
